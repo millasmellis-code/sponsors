@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sponsors · Gimnasia Artística de Wanda</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+:root{
+  --v1:#f5f0ff;--v2:#ede9fe;--v3:#ddd6fe;--v4:#c4b5fd;
+  --v5:#a78bfa;--v6:#7c3aed;--v7:#5b21b6;--v8:#3b0764;
+  --gold:#f59e0b;--rose:#f9a8d4;--ink:#1e1b2e;--muted:#6b5f8a;
+  --line:#e9e4f7;--white:#fff;
+  --ok:#15803d;--ok-bg:#f0fdf4;--ok-border:#86efac;
+  --err:#be123c;--err-bg:#fff5f5;--err-border:#fecdd3
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--v1);font-family:'Lato',sans-serif;color:var(--ink);min-height:100vh}
+
+/* HEADER */
+.hdr{background:linear-gradient(160deg,var(--v7) 0%,var(--v6) 55%,var(--v5) 100%);padding:36px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='20' cy='20' r='60' fill='rgba(255,255,255,0.04)'/%3E%3Ccircle cx='180' cy='180' r='80' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") center/cover;pointer-events:none}
+.hdr-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex-shrink:0}
+.hdr-emoji{font-size:44px;margin-bottom:8px;display:block}
+.hdr-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:6px}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.8);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.hdr-desc{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:22px}
+.stats-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 18px;min-width:100px;text-align:center}
+.stat-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.7);margin-top:2px}
+.alias-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 16px;font-size:13px}
+.alias-lbl{color:rgba(255,255,255,.65)}
+.alias-val{color:#fff;font-weight:700;letter-spacing:.5px}
+
+/* NOTICE */
+.notice{margin:16px 16px 0;background:linear-gradient(135deg,#fff5e6,#fff0f9);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.notice-ico{font-size:22px;flex-shrink:0;margin-top:1px}
+.notice-title{font-weight:700;font-size:14px;color:var(--v8);margin-bottom:3px}
+.notice-body{font-size:13px;color:var(--muted);line-height:1.55}
+.notice-body b{color:var(--v7)}
+
+/* TABS */
+.tabs{display:flex;margin:16px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(92,33,182,.08)}
+.tab{flex:1;padding:12px 8px;border:none;background:transparent;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.tab:first-child{border-right:1px solid var(--line)}
+.tab.active{background:var(--v6);color:#fff}
+.tab:hover:not(.active){background:var(--v2)}
+
+/* PANES */
+.pane{display:none;padding:16px}
+.pane.active{display:block}
+
+/* FORM */
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 24px rgba(92,33,182,.10)}
+.form-head{text-align:center;margin-bottom:18px}
+.form-head-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--v7);margin-bottom:4px}
+.form-head-sub{font-size:13px;color:var(--muted)}
+.oblig-banner{display:flex;align-items:flex-start;gap:8px;background:var(--v2);border:1px solid var(--v3);border-radius:10px;padding:10px 13px;margin-bottom:18px;font-size:12px;color:var(--v7);font-weight:700;line-height:1.5}
+.field{margin-bottom:15px}
+.field label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
+.req{color:var(--v6);font-size:14px}
+.field input[type=text],.field input[type=number],.field textarea{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid var(--line);font-family:'Lato',sans-serif;font-size:14px;color:var(--ink);outline:none;background:var(--v1);transition:.2s}
+.field input:focus,.field textarea:focus{border-color:var(--v5);background:var(--white);box-shadow:0 0 0 3px rgba(167,139,250,.15)}
+.field input.err,.field textarea.err{border-color:var(--err);background:var(--err-bg)}
+.field textarea{resize:none;min-height:75px}
+.tipo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.tipo-opt{padding:13px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--v1);cursor:pointer;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-align:center;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tipo-opt .ico{font-size:20px}
+.tipo-opt:hover{border-color:var(--v4)}
+.tipo-opt.sel{border-color:var(--v6);background:var(--v2);color:var(--v7)}
+.peso-wrap{position:relative}
+.peso-wrap .peso{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--v6);font-weight:700}
+.peso-wrap input{padding-left:28px}
+.file-zone{border:2px dashed var(--v3);border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:var(--v1);transition:.2s}
+.file-zone:hover{border-color:var(--v5);background:var(--v2)}
+.file-zone.has{border:2px solid var(--v5);background:var(--v2)}
+.file-zone.req-err{border-color:var(--err);background:var(--err-bg)}
+.fz-ico{font-size:24px;margin-bottom:4px}
+.fz-txt{font-size:13px;color:var(--muted)}
+.fz-hint{font-size:11px;color:var(--v6);margin-top:3px;font-weight:700}
+.err-msg{font-size:12px;color:var(--err);font-weight:700;margin-top:5px;display:none;align-items:center;gap:4px}
+.err-msg.show{display:flex}
+.logo-prev{width:100%;max-height:110px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin-top:8px;display:none;background:var(--v1)}
+.submit-btn{width:100%;padding:15px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--v7),var(--v5));color:#fff;font-family:'Playfair Display',serif;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.3);transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.submit-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.ok-box{background:var(--ok-bg);border:1.5px solid var(--ok-border);border-radius:12px;padding:13px 16px;text-align:center;margin-bottom:15px;display:none;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;color:var(--ok)}
+
+/* BOARD */
+.topbar-board{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-row{display:flex;gap:7px;flex-wrap:wrap}
+.filt{padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--white);font-family:'Lato',sans-serif;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+.filt.active{background:var(--v6);color:#fff;border-color:var(--v6)}
+.exp-btn{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);font-family:'Lato',sans-serif;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.2s}
+.exp-btn:hover{border-color:var(--v5);color:var(--v6)}
+
+/* LOCK para ver stats */
+.lock-banner{margin:0 0 14px;background:var(--v2);border:1px solid var(--v3);border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lock-txt{font-size:13px;color:var(--v7);font-weight:700;flex:1}
+.lock-row{display:flex;gap:7px;align-items:center}
+.lock-input{padding:8px 12px;border-radius:9px;border:1.5px solid var(--v3);font-family:'Lato',sans-serif;font-size:13px;color:var(--ink);background:var(--white);outline:none;width:130px}
+.lock-input:focus{border-color:var(--v5)}
+.lock-btn{padding:8px 14px;border-radius:9px;border:none;background:var(--v6);color:#fff;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.lock-err{font-size:11px;color:var(--err);font-weight:700;width:100%}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:11px;box-shadow:0 2px 10px rgba(92,33,182,.06);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.card.dinero::before{background:var(--v5)}
+.card.ayuda::before{background:var(--gold)}
+.card-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;align-items:flex-start}
+.card-nombre{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink)}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+.chip-d{background:var(--v2);color:var(--v7)}
+.chip-a{background:#fef3c7;color:#92400e}
+.card-importe{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--v6);margin-bottom:3px}
+.card-ayuda-txt{font-size:13px;color:#92400e;background:#fef3c7;border-radius:8px;padding:4px 11px;display:inline-block;margin-bottom:3px;font-weight:700}
+.card-nota{font-size:13px;color:var(--muted);margin-bottom:3px}
+.card-logo{width:100%;max-height:130px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin-top:9px;background:var(--v1)}
+.card-comp-img{width:100%;max-height:160px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin-top:7px}
+.card-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.badge-ok{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700}
+.badge-no{background:var(--err-bg);border:1px solid var(--err-border);color:var(--err);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700}
+.wa-link{display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 13px;background:var(--ok-bg);border:1px solid var(--ok-border);border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;color:var(--ok)}
+
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty-ico{font-size:40px;margin-bottom:10px}
+.empty-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--v7);margin-bottom:6px}
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER (siempre visible) -->
+<div class="hdr">
+  <div class="hdr-badge"><span class="dot"></span>Club de Gimnasia Artística</div>
+  <span class="hdr-emoji">🤸‍♀️</span>
+  <div class="hdr-title">Gimnasia Artística<br>de Wanda</div>
+  <div class="hdr-sub">Viaje a Buenos Aires 🏅</div>
+  <div class="hdr-desc">Registro de sponsors y donaciones</div>
+  <div class="stats-row" id="stats-row" style="display:none">
+    <div class="stat"><div class="stat-val" id="s-dinero">$0</div><div class="stat-lbl">💰 Recaudado</div></div>
+    <div class="stat"><div class="stat-val" id="s-ayuda">0</div><div class="stat-lbl">🎁 Ayudas</div></div>
+    <div class="stat"><div class="stat-val" id="s-total">0</div><div class="stat-lbl">🌟 Sponsors</div></div>
+  </div>
+  <div class="alias-chip">
+    <span class="alias-lbl">Alias transferencia:</span>
+    <span class="alias-val">millasmellis</span>
+  </div>
+</div>
+
+<!-- AVISO OBLIGATORIO -->
+<div class="notice">
+  <div class="notice-ico">⚠️</div>
+  <div>
+    <div class="notice-title">¡Completar el formulario es OBLIGATORIO!</div>
+    <div class="notice-body">Cada aporte <b>debe registrarse aquí</b>. Para dinero se requiere <b>comprobante</b> y <b>logo</b> de la empresa. Tu logo va en la <b>bandera oficial</b> en Bs As.</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" id="t-form" onclick="cambiarTab('form')">➕ Registrar aporte</button>
+  <button class="tab" id="t-ver" onclick="cambiarTab('ver')">📋 Ver todos</button>
+</div>
+
+<!-- PANE FORMULARIO -->
+<div class="pane active" id="pane-form">
+  <div class="form-card">
+    <div class="form-head">
+      <div class="form-head-title">Registrar aporte</div>
+      <div class="form-head-sub">Completá todos los campos marcados con ✱</div>
+    </div>
+    <div class="oblig-banner">
+      ⚠️ Los campos con <span style="color:var(--v6);font-size:15px;margin:0 2px">✱</span> son <u>OBLIGATORIOS</u> — sin registro el aporte no queda acreditado.
+    </div>
+    <div class="ok-box" id="ok-box">✅ ¡Aporte registrado! Gracias 💜</div>
+
+    <div class="field">
+      <label>Nombre del comercio / persona <span class="req">✱</span></label>
+      <input type="text" id="f-nombre" placeholder="Ej: Imprenta López, María García…"/>
+      <div class="err-msg" id="e-nombre">⚠ Este campo es obligatorio</div>
+    </div>
+
+    <div class="field">
+      <label>Tipo de aporte <span class="req">✱</span></label>
+      <div class="tipo-grid">
+        <button class="tipo-opt sel" id="opt-d" onclick="setTipo('dinero')">
+          <span class="ico">💰</span>Dinero / transferencia
+        </button>
+        <button class="tipo-opt" id="opt-a" onclick="setTipo('ayuda')">
+          <span class="ico">🎁</span>Ayuda / colaboración
+        </button>
+      </div>
+    </div>
+
+    <div class="field" id="field-imp">
+      <label>Importe <span class="req">✱</span></label>
+      <div class="peso-wrap">
+        <span class="peso">$</span>
+        <input type="number" id="f-importe" placeholder="0" min="0"/>
+      </div>
+      <div class="err-msg" id="e-importe">⚠ Ingresá el importe</div>
+    </div>
+
+    <div class="field" id="field-ayuda" style="display:none">
+      <label>¿En qué consiste la ayuda? <span class="req">✱</span></label>
+      <textarea id="f-ayuda" placeholder="Ej: impresión de banner, colchonetas, traslado, remeras…"></textarea>
+      <div class="err-msg" id="e-ayuda">⚠ Describí en qué consiste la ayuda</div>
+    </div>
+
+    <div class="field">
+      <label>Nota adicional (opcional)</label>
+      <input type="text" id="f-nota" placeholder="Ej: pago en cuotas, entrega el viernes…"/>
+    </div>
+
+    <div class="field">
+      <label>Logo de la empresa <span class="req">✱</span></label>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5">📌 Tu logo irá en la <b style="color:var(--v7)">bandera oficial de las gimnastas</b> en Buenos Aires.</div>
+      <div class="file-zone" id="zone-logo" onclick="document.getElementById('f-logo').click()">
+        <div class="fz-ico">🏷️</div>
+        <div class="fz-txt" id="txt-logo">Tocá para subir el logo</div>
+        <div class="fz-hint">PNG o JPG — fondo transparente si tenés</div>
+        <input type="file" id="f-logo" accept="image/*" style="display:none" onchange="handleLogo(this)"/>
+      </div>
+      <img id="logo-prev" class="logo-prev" alt="preview del logo"/>
+      <div class="err-msg" id="e-logo">⚠ El logo es obligatorio</div>
+    </div>
+
+    <div class="field" id="field-comp">
+      <label>Comprobante de transferencia <span class="req">✱</span></label>
+      <div class="file-zone" id="zone-comp" onclick="document.getElementById('f-comp').click()">
+        <div class="fz-ico">📎</div>
+        <div class="fz-txt" id="txt-comp">Tocá para adjuntar imagen o PDF</div>
+        <div class="fz-hint">⚠ OBLIGATORIO para aportes en dinero</div>
+        <input type="file" id="f-comp" accept="image/*,application/pdf" style="display:none" onchange="handleComp(this)"/>
+      </div>
+      <div class="err-msg" id="e-comp">⚠ El comprobante es obligatorio para aportes en dinero</div>
+    </div>
+
+    <button class="submit-btn" id="sub-btn" onclick="registrar()">
+      💜 Registrar aporte oficial
+    </button>
+  </div>
+</div>
+
+<!-- PANE VER TODOS -->
+<div class="pane" id="pane-ver">
+
+  <!-- Lock: solo padres ven stats y montos -->
+  <div class="lock-banner" id="lock-banner">
+    <span class="lock-txt">🔐 Padres: ingresá la contraseña para ver los montos y estadísticas</span>
+    <div style="display:flex;flex-direction:column;gap:4px;width:100%">
+      <div class="lock-row">
+        <input type="password" id="lock-pwd" class="lock-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')desbloquear()"/>
+        <button class="lock-btn" onclick="desbloquear()">Ver 💜</button>
+      </div>
+      <div class="lock-err" id="lock-err" style="display:none">⚠ Contraseña incorrecta</div>
+    </div>
+  </div>
+
+  <div class="topbar-board">
+    <div class="filter-row">
+      <button class="filt active" id="f-todos" onclick="filtrar('todos')">🌟 Todos</button>
+      <button class="filt" id="f-dinero" onclick="filtrar('dinero')">💰 Dinero</button>
+      <button class="filt" id="f-ayuda2" onclick="filtrar('ayuda')">🎁 Ayuda</button>
+    </div>
+    <button class="exp-btn" id="exp-btn" style="display:none" onclick="exportar()">📥 Exportar</button>
+  </div>
+
+  <div id="lista"><div style="text-align:center;padding:30px;color:#a78bfa;font-size:14px">Cargando…</div></div>
+</div>
+
+<script>
+const PWD = 'wanda2026';
+// Número WhatsApp del grupo (sin +, con código de país): ej '5493764123456'
+// Dejalo vacío '' para que abra "Compartir" genérico
+const WA_NUM = '';
+
+const DB = 'gimnasia-wanda-v5';
+let sponsors = [];
+let filtro = 'todos';
+let tipo = 'dinero';
+let logoB64 = null, logoNombre = null;
+let compB64 = null, compNombre = null, compEsImg = false;
+let desbloqueado = false;
+
+// ── DATOS ──
+function cargar() {
+  try { sponsors = JSON.parse(localStorage.getItem(DB)) || []; } catch { sponsors = []; }
+}
+function guardar() { localStorage.setItem(DB, JSON.stringify(sponsors)); }
+
+// ── TABS ──
+function cambiarTab(t) {
+  document.getElementById('pane-form').className = 'pane' + (t==='form'?' active':'');
+  document.getElementById('pane-ver').className  = 'pane' + (t==='ver'?' active':'');
+  document.getElementById('t-form').className = 'tab' + (t==='form'?' active':'');
+  document.getElementById('t-ver').className  = 'tab' + (t==='ver'?' active':'');
+  if (t==='ver') renderLista();
+}
+
+// ── TIPO DE APORTE ──
+function setTipo(t) {
+  tipo = t;
+  document.getElementById('opt-d').className = 'tipo-opt'+(t==='dinero'?' sel':'');
+  document.getElementById('opt-a').className = 'tipo-opt'+(t==='ayuda'?' sel':'');
+  document.getElementById('field-imp').style.display   = t==='dinero'?'':'none';
+  document.getElementById('field-ayuda').style.display = t==='ayuda'?'':'none';
+  document.getElementById('field-comp').style.display  = t==='dinero'?'':'none';
+}
+
+// ── ARCHIVOS ──
+function handleLogo(inp) {
+  const f = inp.files[0]; if (!f) return;
+  logoNombre = f.name;
+  const r = new FileReader();
+  r.onload = e => {
+    logoB64 = e.target.result;
+    document.getElementById('zone-logo').className = 'file-zone has';
+    document.getElementById('txt-logo').textContent = '✅ ' + f.name;
+    const prev = document.getElementById('logo-prev');
+    prev.src = e.target.result; prev.style.display = 'block';
+    document.getElementById('e-logo').classList.remove('show');
+  };
+  r.readAsDataURL(f);
+}
+function handleComp(inp) {
+  const f = inp.files[0]; if (!f) return;
+  compNombre = f.name;
+  compEsImg  = /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name);
+  const r = new FileReader();
+  r.onload = e => {
+    compB64 = e.target.result;
+    document.getElementById('zone-comp').className = 'file-zone has';
+    document.getElementById('txt-comp').textContent = '✅ ' + f.name;
+    document.getElementById('e-comp').classList.remove('show');
+  };
+  r.readAsDataURL(f);
+}
+
+// ── REGISTRAR ──
+function registrar() {
+  const nombre  = document.getElementById('f-nombre').value.trim();
+  const importe = parseFloat(document.getElementById('f-importe').value);
+  const ayuda   = document.getElementById('f-ayuda').value.trim();
+  const nota    = document.getElementById('f-nota').value.trim();
+
+  ['nombre','importe','ayuda','logo','comp'].forEach(k =>
+    document.getElementById('e-'+k).classList.remove('show')
+  );
+
+  let ok = true;
+  if (!nombre)                                     { document.getElementById('e-nombre').classList.add('show'); ok=false; }
+  if (tipo==='dinero' && (!importe||importe<=0))   { document.getElementById('e-importe').classList.add('show'); ok=false; }
+  if (tipo==='ayuda'  && !ayuda)                   { document.getElementById('e-ayuda').classList.add('show'); ok=false; }
+  if (!logoB64)                                    { document.getElementById('e-logo').classList.add('show'); document.getElementById('zone-logo').classList.add('req-err'); ok=false; }
+  if (tipo==='dinero' && !compB64)                 { document.getElementById('e-comp').classList.add('show'); document.getElementById('zone-comp').classList.add('req-err'); ok=false; }
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+
+  const btn = document.getElementById('sub-btn');
+  btn.disabled=true; btn.textContent='Registrando…';
+
+  const entry = {
+    id: Date.now().toString(), nombre, tipo,
+    importe:    tipo==='dinero' ? importe : null,
+    ayuda:      tipo==='ayuda'  ? ayuda   : null,
+    nota:       nota || null,
+    logoUrl:    logoB64, logoNombre,
+    compUrl:    compB64 || null, compNombre: compNombre || null, compEsImg,
+    fecha: new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'})
+  };
+
+  sponsors.unshift(entry);
+  guardar();
+  actualizarStats();
+  limpiarForm();
+  btn.disabled=false; btn.innerHTML='💜 Registrar aporte oficial';
+
+  const box = document.getElementById('ok-box');
+  box.style.display='flex';
+  setTimeout(()=>box.style.display='none', 3000);
+
+  // WhatsApp
+  const msg = buildWA(entry);
+  const url = WA_NUM
+    ? 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg)
+    : 'https://wa.me/?text='+encodeURIComponent(msg);
+  setTimeout(()=>{
+    if (confirm('¿Compartir este aporte en el grupo de WhatsApp?'))
+      window.open(url,'_blank');
+  }, 3200);
+}
+
+function limpiarForm() {
+  ['f-nombre','f-importe','f-ayuda','f-nota'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('f-logo').value='';
+  document.getElementById('f-comp').value='';
+  logoB64=null; logoNombre=null; compB64=null; compNombre=null; compEsImg=false;
+  document.getElementById('zone-logo').className='file-zone';
+  document.getElementById('zone-comp').className='file-zone';
+  document.getElementById('txt-logo').textContent='Tocá para subir el logo';
+  document.getElementById('txt-comp').textContent='Tocá para adjuntar imagen o PDF';
+  document.getElementById('logo-prev').style.display='none';
+  document.getElementById('logo-prev').src='';
+  setTipo('dinero');
+}
+
+function buildWA(e) {
+  const t = e.tipo==='dinero'?'💰 Dinero':'🎁 Ayuda';
+  const imp = e.tipo==='dinero'?`\nImporte: $${e.importe.toLocaleString('es-AR')}`:'';
+  const ay  = e.tipo==='ayuda'?`\nAyuda: ${e.ayuda}`:'';
+  const nt  = e.nota?`\nNota: ${e.nota}`:'';
+  const cp  = e.tipo==='dinero'?(e.compUrl?'\n✅ Comprobante adjunto':'\n⚠️ Sin comprobante'):'';
+  return `🤸‍♀️ *Nuevo sponsor registrado*\nGimnasia Artística de Wanda — Viaje a Bs As\n\n*${e.nombre}*\nTipo: ${t}${imp}${ay}${nt}${cp}\n🏷 Logo recibido ✅\n📅 ${e.fecha}`;
+}
+
+// ── STATS (solo si desbloqueado) ──
+function actualizarStats() {
+  if (!desbloqueado) return;
+  const d  = sponsors.filter(s=>s.tipo==='dinero').reduce((a,s)=>a+(s.importe||0),0);
+  const ay = sponsors.filter(s=>s.tipo==='ayuda').length;
+  document.getElementById('s-dinero').textContent = '$'+d.toLocaleString('es-AR');
+  document.getElementById('s-ayuda').textContent  = ay;
+  document.getElementById('s-total').textContent  = sponsors.length;
+}
+
+// ── DESBLOQUEAR ──
+function desbloquear() {
+  if (document.getElementById('lock-pwd').value !== PWD) {
+    document.getElementById('lock-err').style.display='block'; return;
+  }
+  desbloqueado = true;
+  document.getElementById('lock-banner').style.display='none';
+  document.getElementById('stats-row').style.display='flex';
+  document.getElementById('exp-btn').style.display='flex';
+  actualizarStats();
+  renderLista();
+}
+
+// ── FILTRO ──
+function filtrar(f) {
+  filtro = f;
+  document.getElementById('f-todos').className = 'filt'+(f==='todos'?' active':'');
+  document.getElementById('f-dinero').className= 'filt'+(f==='dinero'?' active':'');
+  document.getElementById('f-ayuda2').className= 'filt'+(f==='ayuda'?' active':'');
+  renderLista();
+}
+
+// ── RENDER ──
+function renderLista() {
+  const el = document.getElementById('lista'); if (!el) return;
+  const lista = filtro==='todos'?sponsors:sponsors.filter(s=>s.tipo===filtro);
+  if (!lista.length) {
+    el.innerHTML=`<div class="empty"><div class="empty-ico">🤸‍♀️</div><div class="empty-title">¡Todavía no hay aportes!</div><div style="font-size:13px;color:var(--muted)">Sé el primero en registrar un sponsor 💜</div></div>`;
+    return;
+  }
+  el.innerHTML = lista.map(s => {
+    const msg = buildWA(s);
+    const waUrl = WA_NUM
+      ? 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg)
+      : 'https://wa.me/?text='+encodeURIComponent(msg);
+
+    const logoHtml = s.logoUrl
+      ? `<img src="${s.logoUrl}" class="card-logo" alt="logo de ${esc(s.nombre)}"/>`
+      : '<div style="font-size:11px;color:var(--muted);margin-top:6px">Sin logo adjunto</div>';
+
+    const compHtml = s.compUrl
+      ? (s.compEsImg
+          ? `<img src="${s.compUrl}" class="card-comp-img" alt="comprobante"/>`
+          : `<a href="${s.compUrl}" download="${esc(s.compNombre||'comprobante.pdf')}" style="display:flex;align-items:center;gap:6px;margin-top:7px;padding:8px 12px;background:var(--v1);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:13px;color:var(--v6);font-weight:700">📄 Ver comprobante PDF</a>`)
+      : '';
+
+    const importeHtml = (desbloqueado && s.tipo==='dinero')
+      ? `<div class="card-importe">$${(s.importe||0).toLocaleString('es-AR')}</div>`
+      : (s.tipo==='dinero' ? '<div style="font-size:13px;color:var(--muted);margin-bottom:3px">💰 Aporte en dinero</div>' : '');
+
+    const compChip = s.tipo==='dinero'
+      ? (s.compUrl?'<span class="badge-ok">✓ Comprobante</span>':'<span class="badge-no">⚠ Sin comprobante</span>')
+      : '';
+
+    return `<div class="card ${s.tipo}">
+      <div class="card-top">
+        <div><div class="card-nombre">${esc(s.nombre)}</div></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="chip ${s.tipo==='dinero'?'chip-d':'chip-a'}">${s.tipo==='dinero'?'💰 Dinero':'🎁 Ayuda'}</span>
+        </div>
+      </div>
+      ${importeHtml}
+      ${s.tipo==='ayuda'?`<div class="card-ayuda-txt">${esc(s.ayuda)}</div>`:''}
+      ${s.nota?`<div class="card-nota">${esc(s.nota)}</div>`:''}
+      ${logoHtml}
+      ${compHtml}
+      <div class="card-meta">
+        📅 ${s.fecha}
+        <span class="badge-ok">🏷 Logo ✓</span>
+        ${compChip}
+      </div>
+      <a href="${waUrl}" target="_blank" rel="noopener" class="wa-link">
+        📲 Compartir en WhatsApp
+      </a>
+    </div>`;
+  }).join('');
+}
+
+// ── EXPORTAR ──
+function exportar() {
+  const filas=['Nombre,Tipo,Importe,Ayuda,Nota,Fecha,Logo,Comprobante'];
+  sponsors.forEach(s=>{
+    filas.push([
+      `"${s.nombre}"`,s.tipo,
+      s.tipo==='dinero'?s.importe:'',
+      s.tipo==='ayuda'?`"${s.ayuda}"`:'' ,
+      s.nota?`"${s.nota}"` :'',
+      s.fecha, s.logoUrl?'Sí':'No', s.compUrl?'Sí':'No'
+    ].join(','));
+  });
+  const blob=new Blob([filas.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='sponsors-gimnasia-wanda.csv';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+// ── INIT ──
+cargar();
+</script>
+</body>
+</html>
